@@ -1,0 +1,963 @@
+/* ===================================================================
+   ALTURA CAFÉ — HOJA DE ESTILOS
+   Organizada para servir de material de clase: cada bloque señala
+   qué tipo de selector se está usando y por qué.
+   =================================================================== */
+
+
+/* -------------------------------------------------------------------
+   1. VARIABLES (custom properties) — se declaran con un SELECTOR
+   PSEUDO-CLASE especial, :root, que apunta al elemento raíz <html>.
+   ------------------------------------------------------------------- */
+:root {
+  /* Paleta */
+  --espresso: #2B1B12;
+  --espresso-light: #4A3226;
+  --parchment: #F3EAD6;
+  --cream: #FBF7EF;
+  --gold: #C89B3C;
+  --gold-dark: #A67C2E;
+  --sage: #6B7A4F;
+  --sage-light: #8B9B6B;
+  --ink: #241610;
+
+
+  /* Tipografía */
+  --font-display: "Fraunces", serif;
+  --font-body: "Work Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+
+  /* Espaciado */
+  --gap-sm: 0.5rem;
+  --gap-md: 1rem;
+  --gap-lg: 2rem;
+  --gap-xl: 4rem;
+
+
+  --radius: 4px;
+  --container-width: 1200px;
+}
+
+
+/* -------------------------------------------------------------------
+   2. SELECTOR UNIVERSAL (*)
+   Reinicia márgenes/paddings y fija el box-model en todos los elementos.
+   ------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* -------------------------------------------------------------------
+   3. SELECTORES DE ELEMENTO (type selectors)
+   Apuntan directamente a la etiqueta HTML, sin clase ni id.
+   ------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--espresso);
+}
+
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h3 { font-size: 1.25rem; }
+
+
+p {
+  color: var(--espresso-light);
+}
+
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: var(--font-body);
+}
+
+
+ul {
+  list-style: none;
+}
+
+
+/* -------------------------------------------------------------------
+   4. SELECTOR DE CLASE (.clase) — el más usado en el sitio.
+   Reutilizable en cualquier etiqueta.
+   ------------------------------------------------------------------- */
+.container {
+  width: min(92%, var(--container-width));
+  margin-inline: auto;
+}
+
+
+.eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--sage);
+  margin-bottom: var(--gap-sm);
+}
+
+
+.eyebrow--light { color: var(--gold); }
+
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* -------------------------------------------------------------------
+   5. SELECTOR DE ID (#id) — único por página, mayor especificidad.
+   Se usa aquí solo para anclas de navegación / puntos de referencia
+   estructural, no para dar estilo repetido.
+   ------------------------------------------------------------------- */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+
+#newsletter {
+  scroll-margin-top: 80px; /* evita que el header sticky tape el ancla */
+}
+
+
+/* -------------------------------------------------------------------
+   6. COMBINADOR DESCENDIENTE (A B)
+   Aplica a cualquier <li> dentro de .nav, sin importar cuán anidado.
+   ------------------------------------------------------------------- */
+.nav ul li {
+  display: inline-block;
+}
+
+
+/* -------------------------------------------------------------------
+   7. COMBINADOR HIJO DIRECTO (A > B)
+   Solo afecta a los hijos inmediatos, no a nietos.
+   ------------------------------------------------------------------- */
+.footer__grid > .footer__col {
+  min-width: 0;
+}
+
+
+.products__grid > .card {
+  height: 100%;
+}
+
+
+/* -------------------------------------------------------------------
+   8. COMBINADOR DE HERMANO ADYACENTE (A + B)
+   Separa visualmente un elemento del que le sigue inmediatamente.
+   ------------------------------------------------------------------- */
+.hero__cta .btn + .btn {
+  margin-left: var(--gap-md);
+}
+
+
+.card__roast + .card__footer {
+  margin-top: var(--gap-md);
+}
+
+
+/* -------------------------------------------------------------------
+   9. COMBINADOR DE HERMANOS GENERALES (A ~ B)
+   Afecta a TODOS los hermanos posteriores, no solo al inmediato.
+   ------------------------------------------------------------------- */
+.pill--active ~ .pill {
+  opacity: 0.85;
+}
+
+
+/* ===================================================================
+   HEADER
+   =================================================================== */
+.site-header {
+  background-color: var(--parchment);
+  border-bottom: 1px solid rgba(43, 27, 18, 0.12);
+}
+
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+
+.logo span {
+  color: var(--gold-dark);
+}
+
+
+.nav ul {
+  display: flex;
+  gap: var(--gap-lg);
+}
+
+
+/* -------------------------------------------------------------------
+   10. PSEUDO-CLASES (:hover, :focus-visible)
+   Estados de interacción del usuario.
+   ------------------------------------------------------------------- */
+.nav a:hover,
+.nav a:focus-visible {
+  color: red;
+}
+
+
+.header__actions {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+
+.icon-btn {
+  position: relative;
+  font-size: 1.1rem;
+  padding: 0.4rem;
+}
+
+
+.cart-btn__badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--gold-dark);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  border-radius: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  display: grid;
+  place-items: center;
+}
+
+
+/* ===================================================================
+   BOTONES (reutilizados en todo el sitio)
+   =================================================================== */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+
+.btn--primary {
+  background-color: var(--espresso);
+  color: var(--cream);
+}
+
+
+.btn--primary:hover {
+  background-color: var(--gold-dark);
+}
+
+
+.btn--ghost {
+  border: 1px solid var(--espresso);
+  color: var(--espresso);
+}
+
+
+.btn--ghost:hover {
+  background-color: var(--espresso);
+  color: var(--cream);
+}
+
+
+.btn--small {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  background-color: var(--sage);
+  color: var(--cream);
+}
+
+
+.btn--small:hover {
+  background-color: var(--espresso);
+}
+
+
+/* -------------------------------------------------------------------
+   11. PSEUDO-CLASE DE ESTADO :disabled
+   ------------------------------------------------------------------- */
+.btn--small:disabled {
+  background-color: #c9c2b4;
+  cursor: not-allowed;
+}
+
+
+/* ===================================================================
+   HERO
+   =================================================================== */
+.hero {
+  background-color: var(--parchment);
+  padding-block: var(--gap-xl);
+}
+
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-lg);
+  align-items: center;
+}
+
+
+.hero__lead {
+  margin-block: var(--gap-md);
+  max-width: 42ch;
+}
+
+
+.hero__cta {
+  margin-bottom: var(--gap-lg);
+}
+
+
+.hero__stats {
+  display: flex;
+  gap: var(--gap-lg);
+}
+
+
+.hero__stats li {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+}
+
+
+.hero__stats strong {
+  font-size: 1.3rem;
+  color: var(--espresso);
+}
+
+
+.hero__stats span {
+  font-size: 0.75rem;
+  color: var(--sage);
+}
+
+
+.hero__media img {
+  border-radius: var(--radius);
+}
+
+
+/* ===================================================================
+   CATEGORÍAS (pills)
+   =================================================================== */
+.categories {
+  border-bottom: 1px solid rgba(43, 27, 18, 0.1);
+}
+
+
+.categories__inner {
+  display: flex;
+  gap: var(--gap-sm);
+  padding-block: var(--gap-md);
+  overflow-x: auto;
+}
+
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--espresso-light);
+  border-radius: 999px;
+}
+
+
+.pill--active {
+  background-color: var(--espresso);
+  color: var(--cream);
+  border-color: var(--espresso);
+}
+
+
+/* ===================================================================
+   PRODUCTOS
+   =================================================================== */
+.products {
+  padding-block: var(--gap-xl);
+}
+
+
+.section-heading {
+  text-align: center;
+  margin-bottom: var(--gap-lg);
+}
+
+
+.products__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--gap-lg);
+}
+
+
+.card {
+  position: relative;
+  background-color: var(--parchment);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(43, 27, 18, 0.15);
+}
+
+
+.card__img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+
+.card__body {
+  padding: var(--gap-md);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+
+.card__origin {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+
+.card__desc {
+  font-size: 0.9rem;
+  margin-block: 0.4rem var(--gap-sm);
+}
+
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+
+.price {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+
+/* -------------------------------------------------------------------
+   12. PSEUDO-ELEMENTOS (::before / ::after)
+   Insertan contenido generado por CSS: la insignia "sello" de precio
+   y los indicadores de tueste se apoyan en ellos.
+   ------------------------------------------------------------------- */
+.card__badge {
+  position: absolute;
+  top: var(--gap-sm);
+  right: var(--gap-sm);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  color: var(--cream);
+  z-index: 1;
+}
+
+
+.card__badge::before {
+  content: "● ";
+}
+
+
+.card__badge--new {
+  background-color: var(--sage);
+}
+
+
+.card__badge--sold {
+  background-color: var(--espresso-light);
+}
+
+
+.card__roast {
+  display: flex;
+  gap: 0.3rem;
+}
+
+
+.roast-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--gold-dark);
+}
+
+
+.roast-dot--filled {
+  background-color: var(--gold-dark);
+}
+
+
+/* -------------------------------------------------------------------
+   13. PSEUDO-CLASES ESTRUCTURALES (:nth-child, :first-child, :last-child)
+   Permiten dar estilo según la posición del elemento sin añadir clases.
+   ------------------------------------------------------------------- */
+.products__grid .card:nth-child(3n) {
+  border: 1px solid var(--gold);
+}
+
+
+.products__grid .card:first-child {
+  outline: 2px dashed var(--sage);
+  outline-offset: 4px;
+}
+
+
+.footer__col:last-child ul {
+  display: flex;
+  gap: var(--gap-md);
+}
+
+
+/* -------------------------------------------------------------------
+   14. PSEUDO-CLASE DE NEGACIÓN (:not())
+   Excluye elementos que cumplen otra condición.
+   ------------------------------------------------------------------- */
+.products__grid .card:not(.card--featured) .card__badge--sold {
+  filter: grayscale(20%);
+}
+
+
+/* -------------------------------------------------------------------
+   15. SELECTORES DE ATRIBUTO ([attr], [attr="valor"])
+   Muy útiles para apuntar a data-attributes sin depender de clases.
+   ------------------------------------------------------------------- */
+[data-cat="equipo"] {
+  border-bottom: 3px solid var(--sage);
+}
+
+
+input[type="email"] {
+  border: 1px solid var(--espresso-light);
+}
+
+
+button[disabled] {
+  opacity: 0.6;
+}
+
+
+/* ===================================================================
+   BANNER PROMOCIONAL
+   =================================================================== */
+.promo {
+  background-color: var(--espresso);
+  color: var(--cream);
+  padding-block: var(--gap-xl);
+}
+
+
+.promo h2,
+.promo p {
+  color: var(--cream);
+}
+
+
+.promo__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-lg);
+  align-items: center;
+}
+
+
+.promo p {
+  margin-block: var(--gap-sm) var(--gap-lg);
+  opacity: 0.85;
+}
+
+
+.promo__price {
+  text-align: center;
+}
+
+
+.promo__price-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  width: 8rem;
+  height: 8rem;
+  line-height: 7.4rem;
+  transform: rotate(-8deg);
+}
+
+
+/* ===================================================================
+   TESTIMONIOS
+   =================================================================== */
+.testimonials {
+  padding-block: var(--gap-xl);
+  background-color: var(--parchment);
+}
+
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-lg);
+}
+
+
+.testimonial {
+  background-color: var(--cream);
+  padding: var(--gap-lg);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--sage);
+}
+
+
+.testimonial p {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--espresso);
+  margin-bottom: var(--gap-sm);
+}
+
+
+.testimonial cite {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-style: normal;
+  color: var(--sage);
+}
+
+
+/* ===================================================================
+   NEWSLETTER
+   =================================================================== */
+.newsletter {
+  padding-block: var(--gap-xl);
+}
+
+
+.newsletter__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-md);
+  align-items: center;
+  text-align: center;
+}
+
+
+.newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+
+.newsletter__form input {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+}
+
+
+/* -------------------------------------------------------------------
+   16. PSEUDO-ELEMENTO ::placeholder Y PSEUDO-CLASE :focus
+   ------------------------------------------------------------------- */
+.newsletter__form input::placeholder {
+  color: #a89a86;
+}
+
+
+.newsletter__form input:focus {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+
+/* ===================================================================
+   FOOTER
+   =================================================================== */
+.site-footer {
+  background-color: var(--espresso);
+  color: var(--cream);
+  padding-top: var(--gap-xl);
+}
+
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-lg);
+  padding-bottom: var(--gap-lg);
+}
+
+
+.footer__col h4 {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: var(--gap-sm);
+}
+
+
+.footer__col p,
+.footer__col a {
+  color: rgba(251, 247, 239, 0.75);
+  font-size: 0.9rem;
+}
+
+
+.footer__col ul li {
+  margin-bottom: 0.4rem;
+}
+
+
+.footer__col a:hover {
+  color: var(--gold);
+}
+
+
+.logo--footer {
+  color: var(--cream);
+  display: inline-block;
+  margin-bottom: var(--gap-sm);
+}
+
+
+.logo--footer span {
+  color: var(--gold);
+}
+
+
+.footer__bottom {
+  border-top: 1px solid rgba(251, 247, 239, 0.15);
+  padding-block: var(--gap-md);
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(251, 247, 239, 0.6);
+}
+
+
+/* -------------------------------------------------------------------
+   17. PSEUDO-ELEMENTO ::selection
+   Cambia el color del texto seleccionado por el usuario.
+   ------------------------------------------------------------------- */
+::selection {
+  background-color: var(--gold);
+  color: var(--espresso);
+}
+
+
+/* ===================================================================
+   MEDIA QUERIES — enfoque "mobile first"
+   El CSS de arriba define el layout de móvil (una sola columna).
+   A partir de aquí ampliamos el diseño para pantallas más grandes.
+   =================================================================== */
+
+
+/* -------------------------------------------------------------------
+   18. MEDIA QUERY — tablets (≥ 600px)
+   ------------------------------------------------------------------- */
+@media (min-width: 600px) {
+  .hero__stats {
+    justify-content: flex-start;
+  }
+
+
+  .testimonials__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .newsletter__form {
+    flex-direction: row;
+  }
+
+
+  .newsletter__form input {
+    flex-grow: 1;
+  }
+}
+
+
+/* -------------------------------------------------------------------
+   19. MEDIA QUERY — escritorio pequeño / tablet horizontal (≥ 900px)
+   ------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+
+  .promo__inner {
+    grid-template-columns: 1fr auto;
+  }
+
+
+  .newsletter__inner {
+    grid-template-columns: 1fr auto;
+    text-align: left;
+  }
+
+
+  .testimonials__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* -------------------------------------------------------------------
+   20. MEDIA QUERY — escritorio grande (≥ 1200px)
+   ------------------------------------------------------------------- */
+@media (min-width: 1200px) {
+  .footer__grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+
+  .hero__lead {
+    font-size: 1.05rem;
+  }
+}
+
+
+/* -------------------------------------------------------------------
+   21. MEDIA QUERY — pantallas muy pequeñas (≤ 400px)
+   Ejemplo de "max-width" para ajustar detalles en el extremo inferior.
+   ------------------------------------------------------------------- */
+@media (max-width: 400px) {
+  .hero__cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-sm);
+  }
+
+
+  .hero__cta .btn + .btn {
+    margin-left: 0;
+  }
+
+
+  .nav ul {
+    gap: var(--gap-md);
+  }
+}
+
+
+/* -------------------------------------------------------------------
+   22. MEDIA QUERY DE PREFERENCIA DEL USUARIO
+   Respeta a quien prefiere menos movimiento en pantalla.
+   ------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+
+  .card,
+  .btn {
+    transition: none;
+  }
+}
+
+
+/* -------------------------------------------------------------------
+   23. MEDIA QUERY DE IMPRESIÓN
+   Oculta elementos que no aportan al imprimir la página (ej. un ticket).
+   ------------------------------------------------------------------- */
+@media print {
+  .site-header,
+  .categories,
+  .newsletter,
+  .icon-btn {
+    display: none;
+  }
+}
+
